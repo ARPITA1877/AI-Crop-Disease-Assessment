@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Model Information{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Model information</h1>
+  <p>What is installed right now, and the measured performance recorded when each model was trained.</p>
+</section>
+
+<section class="card">
+  <h2>A. Tomato disease classification (scikit-learn Linear SVM)</h2>
+  {% set d = status.detection %}
+  <p>{% if d.available %}<span class="badge badge-ok">Installed</span>{% else %}<span class="badge badge-warn">Not installed</span>{% endif %}</p>
+  {% if d.available %}
+    <ul>
+      <li>Classes: {{ d.classes }} · Crops: {{ d.crops|join(', ') }}</li>
+      <h2>A. Tomato disease classification (scikit-learn Linear SVM)</h2>
+    </ul>
+    {% if d.metrics %}
+      <h3>Recorded at training time</h3>
+      <table><tbody>
+        {% for k, v in d.metrics.items() %}<tr><th>{{ k|replace('_', ' ')|capitalize }}</th><td>{{ v }}</td></tr>{% endfor %}
+      </tbody></table>
+    {% else %}<p class="muted">No metrics.json found next to the model, so no accuracy figure can be shown.</p>{% endif %}
+  {% else %}
+    <p class="preline">{{ d.message }}</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>B. Severity segmentation (Random Forest on pixel colours)</h2>
+  {% set s = status.severity %}
+  <p>{% if s.available %}<span class="badge badge-ok">Installed</span>{% else %}<span class="badge badge-warn">Not trained</span>{% endif %}</p>
+  {% if s.available %}
+    {% set m = s.meta %}
+    <ul>
+      <li>Annotated images: {{ m.n_images }} ({{ m.n_train_images }} for training, {{ m.n_test_images }} held out)</li>
+      {% if m.note %}<li>Note: {{ m.note }}</li>{% endif %}
+      {% if m.metrics %}
+        <li>Held-out lesion IoU: {{ m.metrics.lesion_iou }}</li>
+        <li>Held-out severity error: {{ m.metrics.severity_mae_percentage_points }} percentage points (mean absolute)</li>
+      {% endif %}
+    </ul>
+  {% else %}
+    <p class="preline">{{ s.message }}</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>C. Environmental conditions (observation guidance)</h2>
+  {% set r = status.risk %}
+  <p>{% if r.available %}<span class="badge badge-ok">Installed</span>{% else %}<span class="badge badge-warn">Not trained</span>{% endif %}</p>
+  {% if r.available %}
+    {% set m = r.meta %}
+    <ul>
+      <li>Task: {{ m.task }} · Target: <code>{{ m.target }}</code> · Trained on {{ m.n_train }} records, tested on {{ m.n_test }}</li>
+      <li>Source file: <code>{{ m.trained_on }}</code></li>
+      {% for k, v in m.metrics.items() %}<li>Held-out {{ k|replace('_', ' ') }}: {{ v }}</li>{% endfor %}
+    </ul>
+    <h3>Global feature importance</h3>
+    <table><thead><tr><th>Feature</th><th>Importance</th></tr></thead><tbody>
+      {% for f in m.feature_importances %}<tr><td>{{ f.feature }}</td><td>{{ '%.1f'|format(f.importance * 100) }}%</td></tr>{% endfor %}
+    </tbody></table>
+  {% else %}
+    <p class="preline">{{ r.message }}</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Figures reported in the research (not recomputed here)</h2>
+  <table>
+    <thead><tr><th>Experiment</th><th>Metric</th><th>Value</th></tr></thead>
+    <tbody>{% for x in reported %}<tr><td>{{ x.experiment }}</td><td>{{ x.metric }}</td><td>{{ x.value }}</td></tr>{% endfor %}</tbody>
+  </table>
+</section>
+{% endblock %}

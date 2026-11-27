@@ -1,0 +1,20 @@
+{
+    "black_rot": {
+        "images": 10,
+        "mean_severity_mae_percentage_points": 0.6507,
+        "mean_pixel_accuracy": 0.9743,
+        "mean_lesion_iou": 0.5092
+    },
+    "cedar_rust": {
+        "images": 10,
+        "mean_severity_mae_percentage_points": 3.4314,
+        "mean_pixel_accuracy": 0.9571,
+        "mean_lesion_iou": 0.11
+    },
+    "scab": {
+        "images": 10,
+        "mean_severity_mae_percentage_points": 6.036,
+        "mean_pixel_accuracy": 0.9498,
+        "mean_lesion_iou": 0.027
+    }
+}

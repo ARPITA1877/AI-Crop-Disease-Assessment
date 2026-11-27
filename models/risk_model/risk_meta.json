@@ -1,0 +1,88 @@
+{
+  "task": "classification",
+  "target": "severity_grade",
+  "algorithm": "Random Forest",
+  "n_estimators": 200,
+  "trained_on": "crop_disease_multimodal_20k_records.csv",
+  "trained_at": "2026-11-21 14:24 UTC",
+  "n_rows": 20050,
+  "n_train": 16040,
+  "n_test": 4010,
+  "numeric_features": [
+    {
+      "name": "temp_avg_7d",
+      "min": 7.14,
+      "max": 45.24,
+      "median": 25.62
+    },
+    {
+      "name": "rh_max_7d",
+      "min": 26.11,
+      "max": 108.53,
+      "median": 83.29
+    },
+    {
+      "name": "leaf_wetness_hours",
+      "min": -3.14,
+      "max": 24.0,
+      "median": 9.12
+    },
+    {
+      "name": "rainfall_accum_3d",
+      "min": 0.0,
+      "max": 90.0,
+      "median": 3.02
+    },
+    {
+      "name": "soil_moisture_pct",
+      "min": 9.8,
+      "max": 100.0,
+      "median": 55.79
+    }
+  ],
+  "categorical_features": [
+    {
+      "name": "crop_type",
+      "categories": [
+        "Maize",
+        "Potato",
+        "Rice",
+        "Soybean",
+        "Tomato",
+        "Wheat"
+      ]
+    }
+  ],
+  "metrics": {
+    "accuracy": 0.6761,
+    "macro_f1": 0.6513,
+    "majority_class_baseline_accuracy": 0.3751
+  },
+  "feature_importances": [
+    {
+      "feature": "leaf_wetness_hours",
+      "importance": 0.2792
+    },
+    {
+      "feature": "rh_max_7d",
+      "importance": 0.2387
+    },
+    {
+      "feature": "rainfall_accum_3d",
+      "importance": 0.1615
+    },
+    {
+      "feature": "soil_moisture_pct",
+      "importance": 0.1397
+    },
+    {
+      "feature": "temp_avg_7d",
+      "importance": 0.1291
+    },
+    {
+      "feature": "crop_type",
+      "importance": 0.0519
+    }
+  ],
+  "evaluation_note": "Metrics come from a random hold-out split of the same dataset."
+}

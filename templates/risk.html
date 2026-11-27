@@ -1,0 +1,199 @@
+```html
+{% extends "base.html" %}
+{% block title %}Environmental Severity Classification{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>Environmental Severity Classification</h1>
+  <p>
+    Enter crop and environmental observations to estimate the recorded
+    disease severity grade using the experimental Random Forest model.
+  </p>
+</section>
+
+<section class="card">
+  <h2>Environmental inputs</h2>
+
+  <form id="environment-form">
+    <div class="form-grid">
+      <label class="field">
+        <span>Crop type</span>
+        <select name="crop" required>
+          <option value="">Select crop</option>
+          <option>Maize</option>
+          <option>Potato</option>
+          <option>Rice</option>
+          <option>Soybean</option>
+          <option>Tomato</option>
+          <option>Wheat</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Average temperature (°C)</span>
+        <input type="number" name="temperature" step="any" required>
+      </label>
+
+      <label class="field">
+        <span>Maximum relative humidity (%)</span>
+        <input type="number" name="humidity" step="any" required>
+      </label>
+
+      <label class="field">
+        <span>Leaf wetness (hours)</span>
+        <input type="number" name="wetness" step="any" required>
+      </label>
+
+      <label class="field">
+        <span>Rainfall in last 3 days (mm)</span>
+        <input type="number" name="rainfall" step="any" required>
+      </label>
+
+      <label class="field">
+        <span>Soil moisture (%)</span>
+        <input type="number" name="moisture" step="any" required>
+      </label>
+    </div>
+
+    <button type="submit" class="btn">Classify severity</button>
+  </form>
+</section>
+
+<section id="risk-result" class="card" hidden aria-live="polite">
+  <h2>Experimental model result</h2>
+  <div id="risk-summary"></div>
+
+  <h3>Class probabilities</h3>
+  <div id="risk-probabilities"></div>
+
+  <h3>Feature importance</h3>
+  <div id="risk-factors"></div>
+
+  <h3>Input warnings</h3>
+  <ul id="risk-warnings"></ul>
+
+  <p class="muted" id="risk-metrics"></p>
+</section>
+
+<section class="alert alert-info">
+  <strong>Research limitation</strong>
+  <p>
+    This experimental model predicts recorded severity grades from
+    environmental features and crop type. It does not predict infection
+    or presymptomatic disease, and it does not establish causal relationships.
+    Evaluation used a random hold-out split of the same dataset and
+    has not been independently validated in field conditions.
+    Probabilities are model outputs and are not calibrated confidence estimates.
+  </p>
+</section>
+
+<script>
+document.getElementById("environment-form").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const form = this;
+  const button = form.querySelector("button[type='submit']");
+  const resultBox = document.getElementById("risk-result");
+  const summary = document.getElementById("risk-summary");
+  const probabilities = document.getElementById("risk-probabilities");
+  const factors = document.getElementById("risk-factors");
+  const warnings = document.getElementById("risk-warnings");
+  const metrics = document.getElementById("risk-metrics");
+
+  button.disabled = true;
+  button.textContent = "Classifying...";
+  resultBox.hidden = false;
+  summary.textContent = "Please wait while the model processes your inputs.";
+  probabilities.replaceChildren();
+  factors.replaceChildren();
+  warnings.replaceChildren();
+  metrics.textContent = "";
+
+  try {
+    // Read the values entered in the website form.
+    const formValues = Object.fromEntries(
+      new FormData(form).entries()
+    );
+
+    // Map form field names to the actual trained model feature names.
+    const data = {
+      crop_type: formValues.crop,
+      temp_avg_7d: formValues.temperature,
+      rh_max_7d: formValues.humidity,
+      leaf_wetness_hours: formValues.wetness,
+      rainfall_accum_3d: formValues.rainfall,
+      soil_moisture_pct: formValues.moisture
+    };
+
+    const response = await fetch("/api/risk", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(data)
+    });
+
+    const output = await response.json();
+
+    if (!response.ok || !output.ok) {
+      throw new Error(output.error || "Classification failed.");
+    }
+
+    summary.replaceChildren();
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Predicted severity grade: " + output.category;
+    summary.appendChild(heading);
+
+    const target = document.createElement("p");
+    target.textContent = "Target: " + output.target;
+    summary.appendChild(target);
+
+    const confidence = document.createElement("p");
+    confidence.textContent =
+      "Highest model class probability: " +
+      output.confidence + "% (not calibrated)";
+    summary.appendChild(confidence);
+
+    output.probabilities.forEach(function(item) {
+      const p = document.createElement("p");
+      p.textContent = "Grade " + item.class + ": " +
+        item.probability + "%";
+      probabilities.appendChild(p);
+    });
+
+    output.factors.forEach(function(item) {
+      const p = document.createElement("p");
+      p.textContent = item.feature + ": " +
+        item.importance + "% importance (input: " +
+        item.your_value + ")";
+      factors.appendChild(p);
+    });
+
+    if (output.warnings.length === 0) {
+      const li = document.createElement("li");
+      li.textContent =
+        "No inputs were outside the recorded training ranges.";
+      warnings.appendChild(li);
+    } else {
+      output.warnings.forEach(function(message) {
+        const li = document.createElement("li");
+        li.textContent = message;
+        warnings.appendChild(li);
+      });
+    }
+
+    const m = output.model_metrics || {};
+    metrics.textContent =
+      "Held-out accuracy: " + (m.accuracy * 100).toFixed(2) +
+      "% | Macro F1: " + (m.macro_f1 * 100).toFixed(2) +
+      "% | Algorithm: " + output.algorithm;
+
+  } catch (error) {
+    summary.textContent = "Error: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Classify severity";
+  }
+});
+</script>
+{% endblock %}
+```

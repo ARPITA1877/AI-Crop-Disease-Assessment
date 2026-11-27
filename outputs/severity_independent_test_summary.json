@@ -1,0 +1,36 @@
+{
+    "evaluation": "Independent original Apple test split",
+    "images_evaluated": 30,
+    "severity_mae_percentage_points": 3.3727,
+    "pixel_accuracy": 0.9604,
+    "lesion_iou": 0.1858,
+    "unlabelled_mask_pixels_percent": 0.0,
+    "mask_tolerance": 5,
+    "lesion_annotation_colours": {
+        "black_rot": "Red RGB (255, 0, 0)",
+        "cedar_rust": "Blue RGB (0, 0, 255)",
+        "scab": "Green RGB (0, 255, 0)"
+    },
+    "training_performed": false,
+    "per_disease_results": {
+        "black_rot": {
+            "images_evaluated": 10,
+            "severity_mae_percentage_points": 0.6507,
+            "mean_pixel_accuracy": 0.9743,
+            "images_with_annotated_lesions": 10
+        },
+        "cedar_rust": {
+            "images_evaluated": 10,
+            "severity_mae_percentage_points": 3.4314,
+            "mean_pixel_accuracy": 0.9571,
+            "images_with_annotated_lesions": 10
+        },
+        "scab": {
+            "images_evaluated": 10,
+            "severity_mae_percentage_points": 6.036,
+            "mean_pixel_accuracy": 0.9498,
+            "images_with_annotated_lesions": 10
+        }
+    },
+    "results_csv": "C:\\Users\\Arpit\\Downloads\\AI_Crop_Disease_Severity_Risk_Prediction_Project\\Crop_Disease_AI_Project\\outputs\\severity_independent_test_results.csv"
+}

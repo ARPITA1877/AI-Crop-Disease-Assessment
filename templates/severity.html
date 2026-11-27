@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Severity Assessment{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Disease severity assessment</h1>
+  <p>Severity is <strong>measured</strong> as the share of the leaf area covered by lesions. It is separate from the disease name.</p>
+</section>
+
+{% if not status.available %}
+<div class="alert alert-info" role="status">
+  <strong>Severity model not trained yet.</strong>
+  <p class="preline">{{ status.message }}</p>
+  <p>No severity value is shown until a model trained on annotated images is available - the application will not guess.</p>
+</div>
+{% else %}
+  {% set m = status.meta or {} %}
+  <p class="muted">Model trained on {{ m.n_images }} annotated images{% if m.note %} ({{ m.note }}){% endif %}. Use it for the leaf types it was trained on.</p>
+{% endif %}
+
+<section class="card">
+  <form id="upload-form" data-kind="severity" data-endpoint="{{ url_for('api_severity') }}" data-max-mb="{{ max_upload_mb }}" novalidate>
+    <div class="dropzone" id="drop-zone" tabindex="0" role="button" aria-label="Choose a leaf image">
+      <p><strong>Click to choose an image</strong> or drag and drop it here</p>
+      <p class="muted small">Single leaf on a plain background works best · {{ allowed_ext|join(', ') }} · up to {{ max_upload_mb }} MB</p>
+      <input type="file" id="file-input" name="image" accept="image/*" hidden>
+    </div>
+    <div class="preview" id="preview" hidden>
+      <img id="preview-img" alt="Preview of the selected leaf image">
+      <p class="muted small" id="preview-name"></p>
+    </div>
+    <button type="submit" class="btn" id="submit-btn">Measure severity</button>
+  </form>
+  <div class="loading" id="loading" hidden><span class="spinner" aria-hidden="true"></span> Segmenting leaf…</div>
+</section>
+
+<section id="result" aria-live="polite"></section>
+
+<section class="card">
+  <h2>Methodology</h2>
+  <ol>
+    <li>The image is resized (longest side at most 512 px).</li>
+    <li>Every pixel is described by colour features (RGB, HSV, Lab and a blurred copy).</li>
+    <li>A Random Forest, trained on your annotated images and masks, labels each pixel as background, healthy leaf or lesion.</li>
+    <li>The label map is smoothed with a median filter.</li>
+    <li>Severity (%) = lesion pixels ÷ (healthy leaf + lesion pixels) × 100.</li>
+  </ol>
+  <p class="muted">Category bands (Negligible &lt;1%, Low &lt;10%, Moderate &lt;25%, High &lt;50%, Very high ≥50%) are an illustrative convention of this application, not a validated scale.</p>
+</section>
+{% endblock %}

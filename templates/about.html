@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}About the Research{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>About the research project</h1>
+  <p class="lead">{{ project_title }}</p>
+</section>
+
+<section class="card">
+  <h2>Problem</h2>
+  <p>Crop diseases reduce yield and quality, and early, consistent assessment in the field is hard. Most image-based tools only name a disease; they do not say how much of the plant is affected or whether growing conditions favour spread.</p>
+</section>
+
+<section class="card">
+  <h2>Approach: three separate questions</h2>
+  <table>
+    <thead><tr><th>Question</th><th>Technique</th><th>Output type</th></tr></thead>
+    <tbody>
+      <tr><td>Which disease does the leaf image resemble?</td><td>MobileNetV2 transfer learning</td><td>Classification + confidence</td></tr>
+      <tr><td>How much of the leaf is affected?</td><td>Pixel-level segmentation trained on annotated masks</td><td>Measured lesion-area %</td></tr>
+      <tr><td>How favourable are conditions for disease?</td><td>Random Forest on tabular plant-health / weather data</td><td>Statistical risk estimate</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">Keeping these apart avoids overstating what any one model shows. In particular, nothing here claims to detect presymptomatic infection; that would require dedicated experimental validation.</p>
+</section>
+
+<section class="card">
+  <h2>Datasets used in the research</h2>
+  <ul>
+    {% for d in datasets %}<li><strong>{{ d.name }}</strong> - {{ d.detail }}</li>{% endfor %}
+  </ul>
+  <p class="muted small">Figures as recorded in the author's research notes. The datasets themselves are not bundled with this application.</p>
+</section>
+
+<section class="card">
+  <h2>Experimental results reported by the author</h2>
+  <table>
+    <thead><tr><th>Experiment</th><th>Metric</th><th>Value</th></tr></thead>
+    <tbody>
+      {% for r in reported %}<tr><td>{{ r.experiment }}</td><td>{{ r.metric }}</td><td>{{ r.value }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  <p class="muted small">These are results from earlier experiments. This web application does not recompute them, and a model trained again may score differently.</p>
+</section>
+
+<section class="card">
+  <h2>Limitations</h2>
+  <ul>
+    <li>Field photographs (PlantDoc-style) are much harder than lab images (PlantVillage-style); accuracy on real field images is considerably lower.</li>
+    <li>The severity dataset is small (75 apple images), so severity results are limited to similar leaves.</li>
+    <li>Tabular risk models learn associations in the dataset; they are not proof of cause and have not been field-validated.</li>
+  </ul>
+</section>
+{% endblock %}

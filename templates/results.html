@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Results Dashboard{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Results dashboard</h1>
+  <p>A summary of analyses run on this computer. Only text results are stored (no images). Stored in <code>outputs/history.db</code>.</p>
+</section>
+
+<section class="grid grid-3">
+  <article class="card stat"><p class="stat-num">{{ counts.detection }}</p><p>Disease detections</p></article>
+  <article class="card stat"><p class="stat-num">{{ counts.severity }}</p><p>Severity measurements</p></article>
+  <article class="card stat"><p class="stat-num">{{ counts.risk }}</p><p>Risk estimates</p></article>
+</section>
+
+{% if charts %}
+<section>
+  <h2>Charts</h2>
+  <div class="grid grid-2">
+    {% for c in charts %}
+    <figure class="card chart">
+      <img src="{{ url_for('chart_file', filename=c.file) }}?v={{ stamp }}" alt="{{ c.alt }}">
+      <figcaption>{{ c.title }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section>
+  <div class="row-between">
+    <h2>Recent analyses</h2>
+    {% if records %}<button class="btn btn-ghost" id="clear-history" type="button">Clear history</button>{% endif %}
+  </div>
+  {% if records %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Time (UTC)</th><th>Module</th><th>Result</th></tr></thead>
+      <tbody>
+        {% for r in records %}
+        <tr><td>{{ r.created_at }}</td><td>{{ r.module|capitalize }}</td><td>{{ r.headline }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="alert alert-info">No analyses yet. Run one from the Disease Detection, Severity or Risk page and it will appear here.</div>
+  {% endif %}
+</section>
+{% endblock %}

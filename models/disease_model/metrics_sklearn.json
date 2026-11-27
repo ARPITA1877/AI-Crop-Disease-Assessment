@@ -1,0 +1,104 @@
+{
+  "model": "Linear SVM with handcrafted image features",
+  "dataset": "dataset\\PlantVillage_Tomato",
+  "classes": [
+    "Tomato___Early_blight",
+    "Tomato___healthy",
+    "Tomato___Late_blight",
+    "Tomato___Leaf_Mold",
+    "Tomato___Septoria_leaf_spot"
+  ],
+  "total_images": 4952,
+  "training_images": 3961,
+  "test_images": 991,
+  "image_size": [
+    64,
+    64
+  ],
+  "feature_count": 485,
+  "accuracy": 0.9556004036326943,
+  "macro_f1": 0.9555943516194866,
+  "classification_report": {
+    "Tomato___Early_blight": {
+      "precision": 0.9393939393939394,
+      "recall": 0.93,
+      "f1-score": 0.9346733668341709,
+      "support": 200.0
+    },
+    "Tomato___healthy": {
+      "precision": 0.9852216748768473,
+      "recall": 1.0,
+      "f1-score": 0.9925558312655087,
+      "support": 200.0
+    },
+    "Tomato___Late_blight": {
+      "precision": 0.923469387755102,
+      "recall": 0.905,
+      "f1-score": 0.9141414141414141,
+      "support": 200.0
+    },
+    "Tomato___Leaf_Mold": {
+      "precision": 0.9738219895287958,
+      "recall": 0.9738219895287958,
+      "f1-score": 0.9738219895287958,
+      "support": 191.0
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "precision": 0.9556650246305419,
+      "recall": 0.97,
+      "f1-score": 0.9627791563275434,
+      "support": 200.0
+    },
+    "accuracy": 0.9556004036326943,
+    "macro avg": {
+      "precision": 0.9555144032370453,
+      "recall": 0.9557643979057591,
+      "f1-score": 0.9555943516194866,
+      "support": 991.0
+    },
+    "weighted avg": {
+      "precision": 0.9553481385784924,
+      "recall": 0.9556004036326943,
+      "f1-score": 0.9554288130310065,
+      "support": 991.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      186,
+      3,
+      10,
+      0,
+      1
+    ],
+    [
+      0,
+      200,
+      0,
+      0,
+      0
+    ],
+    [
+      12,
+      0,
+      181,
+      2,
+      5
+    ],
+    [
+      0,
+      0,
+      2,
+      186,
+      3
+    ],
+    [
+      0,
+      0,
+      3,
+      3,
+      194
+    ]
+  ],
+  "random_state": 42
+}

@@ -1,0 +1,114 @@
+test_corrupt_model_file_is_handled (test_app.DetectionTests.test_corrupt_model_file_is_handled) ... WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795263888.898994    3208 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+ok
+test_label_parsing_and_info (test_app.DetectionTests.test_label_parsing_and_info) ... ok
+test_missing_class_names_file (test_app.DetectionTests.test_missing_class_names_file) ... ok
+test_no_file (test_app.DetectionTests.test_no_file) ... ok
+test_oversized_upload (test_app.DetectionTests.test_oversized_upload) ... ok
+test_prediction_output_with_stand_in_model (test_app.DetectionTests.test_prediction_output_with_stand_in_model) ... C:\Users\Arpit\AppData\Local\Python\pythoncore-3.11-64\Lib\ast.py:272: ResourceWarning: unclosed file <_io.FileIO name='C:\\Users\\Arpit\\AppData\\Local\\Temp\\tmpewwhdb1n' mode='rb+' closefd=True>
+  for name, field in iter_fields(node):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_text_file_renamed_to_jpg (test_app.DetectionTests.test_text_file_renamed_to_jpg) ... ok
+test_tiny_image (test_app.DetectionTests.test_tiny_image) ... ok
+test_valid_image_without_model_is_503_not_fake_result (test_app.DetectionTests.test_valid_image_without_model_is_503_not_fake_result) ... ok
+test_wrong_extension (test_app.DetectionTests.test_wrong_extension) ... ok
+test_history_and_dashboard (test_app.HistoryTests.test_history_and_dashboard) ... C:\Users\Arpit\AppData\Local\Python\pythoncore-3.11-64\Lib\unittest\case.py:579: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\Arpit\\AppData\\Local\\Temp\\tmpaaewoun0\\outputs\\charts/analyses_by_module.png'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_all_pages_render (test_app.PageTests.test_all_pages_render) ... ok
+test_static_assets (test_app.PageTests.test_static_assets) ... C:\Users\Arpit\Downloads\AI_Crop_Disease_Severity_Risk_Prediction_Project\Crop_Disease_AI_Project\tests\test_app.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\Arpit\\Downloads\\AI_Crop_Disease_Severity_Risk_Prediction_Project\\Crop_Disease_AI_Project\\static/css/style.css'>
+  self.assertEqual(self.client.get(path).status_code, 200, path)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Arpit\Downloads\AI_Crop_Disease_Severity_Risk_Prediction_Project\Crop_Disease_AI_Project\tests\test_app.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\Arpit\\Downloads\\AI_Crop_Disease_Severity_Risk_Prediction_Project\\Crop_Disease_AI_Project\\static/js/main.js'>
+  self.assertEqual(self.client.get(path).status_code, 200, path)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\Arpit\Downloads\AI_Crop_Disease_Severity_Risk_Prediction_Project\Crop_Disease_AI_Project\tests\test_app.py:73: ResourceWarning: unclosed file <_io.BufferedReader name='C:\\Users\\Arpit\\Downloads\\AI_Crop_Disease_Severity_Risk_Prediction_Project\\Crop_Disease_AI_Project\\static/images/leaf.svg'>
+  self.assertEqual(self.client.get(path).status_code, 200, path)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_status_endpoint_reports_missing_models (test_app.PageTests.test_status_endpoint_reports_missing_models) ... ok
+test_unknown_page_and_api (test_app.PageTests.test_unknown_page_and_api) ... ok
+test_form_page_uses_model_fields (test_app.RiskTests.test_form_page_uses_model_fields) ... ok
+test_invalid_values (test_app.RiskTests.test_invalid_values) ... ok
+test_missing_inputs (test_app.RiskTests.test_missing_inputs) ... ok
+test_out_of_range_warns (test_app.RiskTests.test_out_of_range_warns) ... ok
+test_regression_task (test_app.RiskTests.test_regression_task) ... ok
+test_train_and_predict (test_app.RiskTests.test_train_and_predict) ... ok
+test_unavailable_without_model (test_app.RiskTests.test_unavailable_without_model) ... ok
+test_unknown_target_column (test_app.RiskTests.test_unknown_target_column) ... ok
+test_blank_image_has_no_leaf (test_app.SeverityTests.test_blank_image_has_no_leaf) ... ok
+test_too_few_pairs_rejected (test_app.SeverityTests.test_too_few_pairs_rejected) ... ok
+test_train_then_predict (test_app.SeverityTests.test_train_then_predict) ... ok
+test_unavailable_without_model (test_app.SeverityTests.test_unavailable_without_model) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 11.182s
+
+OK
+  skipped feature 'record_id': 600 distinct text values (looks like an ID/filename)
+
+Task: classification | target: risk_category | features: 6 numeric + 1 categorical
+Reminder: make sure no feature is derived from the target (that would inflate accuracy).
+
+Held-out results (120 rows): {'accuracy': 0.8083, 'macro_f1': 0.7995, 'majority_class_baseline_accuracy': 0.5083}
+Top features: leaf_wetness_hours (0.33), relative_humidity (0.20), leaf_health_indicator (0.18), rainfall_mm (0.09), soil_moisture (0.09), average_temperature (0.08)
+Saved model to C:\Users\Arpit\AppData\Local\Temp\tmpei9l6tdd\models\risk_model
+
+  skipped feature 'record_id': 600 distinct text values (looks like an ID/filename)
+
+Task: classification | target: risk_category | features: 6 numeric + 1 categorical
+Reminder: make sure no feature is derived from the target (that would inflate accuracy).
+
+Held-out results (120 rows): {'accuracy': 0.8083, 'macro_f1': 0.7995, 'majority_class_baseline_accuracy': 0.5083}
+Top features: leaf_wetness_hours (0.33), relative_humidity (0.20), leaf_health_indicator (0.18), rainfall_mm (0.09), soil_moisture (0.09), average_temperature (0.08)
+Saved model to C:\Users\Arpit\AppData\Local\Temp\tmpnvffc6ip\models\risk_model
+
+  skipped feature 'record_id': 600 distinct text values (looks like an ID/filename)
+
+Task: classification | target: risk_category | features: 6 numeric + 1 categorical
+Reminder: make sure no feature is derived from the target (that would inflate accuracy).
+
+Held-out results (120 rows): {'accuracy': 0.8083, 'macro_f1': 0.7995, 'majority_class_baseline_accuracy': 0.5083}
+Top features: leaf_wetness_hours (0.33), relative_humidity (0.20), leaf_health_indicator (0.18), rainfall_mm (0.09), soil_moisture (0.09), average_temperature (0.08)
+Saved model to C:\Users\Arpit\AppData\Local\Temp\tmpv7ryjdt0\models\risk_model
+
+  skipped feature 'record_id': 600 distinct text values (looks like an ID/filename)
+
+Task: classification | target: risk_category | features: 6 numeric + 1 categorical
+Reminder: make sure no feature is derived from the target (that would inflate accuracy).
+
+Held-out results (120 rows): {'accuracy': 0.8083, 'macro_f1': 0.7995, 'majority_class_baseline_accuracy': 0.5083}
+Top features: leaf_wetness_hours (0.33), relative_humidity (0.20), leaf_health_indicator (0.18), rainfall_mm (0.09), soil_moisture (0.09), average_temperature (0.08)
+Saved model to C:\Users\Arpit\AppData\Local\Temp\tmpy12tw8a2\models\risk_model
+
+  skipped feature 'record_id': 600 distinct text values (looks like an ID/filename)
+
+Task: regression | target: risk_score | features: 6 numeric + 1 categorical
+Reminder: make sure no feature is derived from the target (that would inflate accuracy).
+
+Held-out results (120 rows): {'r2': 0.9936, 'mean_absolute_error': 0.022}
+Top features: leaf_wetness_hours (0.71), relative_humidity (0.29), soil_moisture (0.00), rainfall_mm (0.00), average_temperature (0.00), leaf_health_indicator (0.00)
+Saved model to C:\Users\Arpit\AppData\Local\Temp\tmp6b2hle63\models\risk_model
+
+  skipped feature 'record_id': 600 distinct text values (looks like an ID/filename)
+
+Task: classification | target: risk_category | features: 6 numeric + 1 categorical
+Reminder: make sure no feature is derived from the target (that would inflate accuracy).
+
+Held-out results (120 rows): {'accuracy': 0.8083, 'macro_f1': 0.7995, 'majority_class_baseline_accuracy': 0.5083}
+Top features: leaf_wetness_hours (0.33), relative_humidity (0.20), leaf_health_indicator (0.18), rainfall_mm (0.09), soil_moisture (0.09), average_temperature (0.08)
+Saved model to C:\Users\Arpit\AppData\Local\Temp\tmp2soe8ku_\models\risk_model
+
+Found 10 images, 10 with a matching mask.
+Training on 8 images (78046 sampled pixels)...
+Held-out results on 2 images: {'lesion_iou': 0.9621, 'pixel_accuracy': 0.9954, 'severity_mae_percentage_points': 0.252, 'severity_correlation': None}
+Saved model to C:\Users\Arpit\AppData\Local\Temp\tmpuhw_d498\models\severity_model
+
+Found 3 images, 3 with a matching mask.
+Found 16 images, 16 with a matching mask.
+Training on 13 images (132296 sampled pixels)...
+Held-out results on 3 images: {'lesion_iou': 0.9689, 'pixel_accuracy': 0.9968, 'severity_mae_percentage_points': 0.232, 'severity_correlation': 1.0}
+Saved model to C:\Users\Arpit\AppData\Local\Temp\tmpkkl_xci9\models\severity_model
+

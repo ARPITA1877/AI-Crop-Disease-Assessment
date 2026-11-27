@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Disease Detection{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Crop disease detection</h1>
+  <p>Upload a clear photo of a single leaf. The model returns the most likely crop/disease class and its confidence.</p>
+</section>
+
+{% if not status.available %}
+<div class="alert alert-info" role="status">
+  <strong>Disease model not installed.</strong>
+  <p class="preline">{{ status.message }}</p>
+  <p>You can still upload an image to check it is valid, but no prediction will be made until a model is available.</p>
+</div>
+{% else %}
+<p class="muted">Model loaded: {{ status.classes }} classes across {{ status.crops|length }} crops.</p>
+{% endif %}
+
+<section class="card">
+  <form id="upload-form" data-kind="detect" data-endpoint="{{ url_for('api_detect') }}" data-max-mb="{{ max_upload_mb }}" novalidate>
+    <div class="dropzone" id="drop-zone" tabindex="0" role="button" aria-label="Choose a leaf image">
+      <p><strong>Click to choose an image</strong> or drag and drop it here</p>
+      <p class="muted small">{{ allowed_ext|join(', ') }} · up to {{ max_upload_mb }} MB</p>
+      <input type="file" id="file-input" name="image" accept="image/*" hidden>
+    </div>
+    <div class="preview" id="preview" hidden>
+      <img id="preview-img" alt="Preview of the selected leaf image">
+      <p class="muted small" id="preview-name"></p>
+    </div>
+    <button type="submit" class="btn" id="submit-btn">Analyse image</button>
+  </form>
+  <div class="loading" id="loading" hidden><span class="spinner" aria-hidden="true"></span> Analysing image…</div>
+</section>
+
+<section id="result" aria-live="polite"></section>
+{% endblock %}

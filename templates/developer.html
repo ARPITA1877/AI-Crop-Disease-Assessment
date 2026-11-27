@@ -1,0 +1,66 @@
+
+{% extends "base.html" %}
+{% block title %}Project Developers{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>About the Project Developers</h1>
+  <p>Meet the developers behind Crop Disease AI.</p>
+</section>
+
+<section class="card">
+  <h2>Project Developers</h2>
+
+  <div class="developer-grid">
+    {% for person in developer.developers %}
+    <div class="developer-card">
+      <h3>{{ person.name }}</h3>
+      <p class="muted">MCA (Final Year) · Project Developer</p>
+
+      {% if person.email %}
+      <p>
+        <strong>Email:</strong>
+        <a href="mailto:{{ person.email }}">{{ person.email }}</a>
+      </p>
+      {% endif %}
+
+      {% if person.linkedin %}
+      <p>
+        <strong>LinkedIn:</strong>
+        <a href="{{ person.linkedin }}" rel="noopener noreferrer"
+           target="_blank">View Profile</a>
+      </p>
+      {% endif %}
+
+      {% if person.github %}
+      <p>
+        <strong>GitHub:</strong>
+        <a href="{{ person.github }}" rel="noopener noreferrer"
+           target="_blank">View Profile</a>
+      </p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <hr>
+
+  <h2>Academic Details</h2>
+  <p><strong>Programme:</strong> {{ developer.programme }}</p>
+  <p><strong>Institute:</strong> {{ developer.institute }}</p>
+
+  <hr>
+
+  <h2>Project Guides</h2>
+  <ul>
+    {% for guide in developer.guides %}
+    <li>{{ guide }}</li>
+    {% endfor %}
+  </ul>
+
+  <p class="muted small">
+    Developer and academic details are configured in
+    <code>src/config.py</code>.
+  </p>
+</section>
+{% endblock %}

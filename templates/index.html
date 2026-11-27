@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">MCA final-year research project</p>
+  <h1>Crop disease detection, severity measurement and risk estimation</h1>
+  <p class="lead">{{ project_title }}</p>
+  <div class="hero-actions">
+    <a class="btn" href="{{ url_for('detection') }}">Detect a disease</a>
+    <a class="btn btn-ghost" href="{{ url_for('about') }}">About the research</a>
+  </div>
+</section>
+
+<section>
+  <h2>Three different questions, three separate tools</h2>
+  <p class="muted">Each module answers one question and reports it differently. Results from one module are never presented as results of another.</p>
+  <div class="grid grid-3">
+    <article class="card">
+      <h3>1. Disease detection</h3>
+      <p class="q">What does this leaf image look like?</p>
+      <p>Image <strong>classification</strong> with MobileNetV2. Output: crop, disease label and the model's confidence.</p>
+      <p>{% if status.detection.available %}<span class="badge badge-ok">Model ready</span>{% else %}<span class="badge badge-warn">Model not installed</span>{% endif %}</p>
+      <a href="{{ url_for('detection') }}">Open →</a>
+    </article>
+    <article class="card">
+      <h3>2. Severity assessment</h3>
+      <p class="q">How much of the leaf is affected?</p>
+      <p>A <strong>measurement</strong> of lesion area from a pixel-level segmentation trained on annotated images.</p>
+      <p>{% if status.severity.available %}<span class="badge badge-ok">Model ready</span>{% else %}<span class="badge badge-warn">Model not trained</span>{% endif %}</p>
+      <a href="{{ url_for('severity') }}">Open →</a>
+    </article>
+    <article class="card">
+      <h3>3. Environmental risk</h3>
+      <p class="q">How favourable are conditions for disease?</p>
+      <p>A <strong>statistical estimate</strong> from a Random Forest trained on tabular plant-health and weather data.</p>
+      <p>{% if status.risk.available %}<span class="badge badge-ok">Model ready</span>{% else %}<span class="badge badge-warn">Model not trained</span>{% endif %}</p>
+      <a href="{{ url_for('risk') }}">Open →</a>
+    </article>
+  </div>
+</section>
+
+<section class="notice">
+  <h2>Honest scope</h2>
+  <ul>
+    <li>The application runs only models that were actually trained; if a model file is missing the module says so instead of inventing an answer.</li>
+    <li>The risk module estimates how closely conditions resemble past disease records. It does <strong>not</strong> detect presymptomatic infection.</li>
+    <li>Reported accuracies on the <a href="{{ url_for('model_info') }}">Models</a> page come from experiments, not from this web app, and have not been validated in the field.</li>
+  </ul>
+</section>
+{% endblock %}

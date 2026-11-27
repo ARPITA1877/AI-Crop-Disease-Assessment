@@ -1,0 +1,6 @@
+# Needed only for Module A (crop disease detection with the MobileNetV2 model).
+# TensorFlow is a large download (several hundred MB) and supports only certain Python versions.
+# Python 3.10 - 3.12 is the safest choice; see https://www.tensorflow.org/install/pip
+# If this install fails, the rest of the application still works and Module A reports
+# "model not available".
+tensorflow>=2.16,<3
