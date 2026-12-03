@@ -11,3 +11,4 @@ joblib>=1.3
 
 # TensorFlow (needed only for Module A, disease detection) is listed separately in
 # requirements-tensorflow.txt because it is large and only supports certain Python versions.
+gunicorn>=22.0
