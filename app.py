@@ -66,6 +66,10 @@ def create_app(test_config=None):
                 "max_upload_mb": config.MAX_UPLOAD_MB,
                 "allowed_ext": sorted(config.ALLOWED_EXTENSIONS)}
 
+    @app.get("/healthz")
+    def healthz():
+        return jsonify(status="ok"), 200
+
     # ---------------------------------------------------------------- pages
     @app.route("/")
     def index():
